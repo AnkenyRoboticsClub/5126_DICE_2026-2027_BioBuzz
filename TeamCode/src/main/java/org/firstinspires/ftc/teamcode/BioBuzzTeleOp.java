@@ -70,49 +70,49 @@ public class BioBuzzTeleOp extends OpMode {
 
     }
 
- // private void autoLaunchNectar()
- // {
- //     // Turn on nectar launch motor
- //     launcher.nectarLaunch();
+    private void autoLaunchNectar()
+    {
+        // Turn on nectar launch motor
+        launcher.nectarLaunch();
 
- //     // Wait 1 second (for launch motor to get to full power)
- //     delay(1000);
+        // Wait 1 second (for launch motor to get to full power)
+        delay(1000);
 
- //     // Open nectar gate
- //     gate.openNectGate();
+        // Open nectar gate
+        gate.openNectGate();
 
- //     // Wait 4 seconds (for all nectar to finish launching)
- //     delay(4000);
+        // Wait 4 seconds (for all nectar to finish launching)
+        delay(4000);
 
- //     // Close gate
- //     gate.closeNectGate();
+        // Close gate
+        gate.closeNectGate();
 
- //     // Turn off nectar launch motor
- //     launcher.stopNectarLaunch();
- // }
+        // Turn off nectar launch motor
+        launcher.stopNectarLaunch();
+    }
 
- // private void autoLaunchPollen( )
- // {
- //     // Turn on nectar launch motor
- //     launcher.nectarLaunch();
+    private void autoLaunchPollen( )
+    {
+        // Turn on nectar launch motor
+        launcher.nectarLaunch();
 
- //     // Wait 1 second (for launch motor to get to full power)
- //     delay(1000);
+        // Wait 1 second (for launch motor to get to full power)
+        delay(1000);
 
- //     // Open nectar gate
- //     gate.openPolyGate();
+        // Open nectar gate
+        gate.openPolyGate();
 
- //     // Wait 4 seconds (for all nectar to finish launching)
- //     delay(4000);
+        // Wait 4 seconds (for all nectar to finish launching)
+        delay(4000);
 
- //     // Close gate
- //     gate.closePolyGate();
+        // Close gate
+        gate.closePolyGate();
 
- //     // Turn off nectar launch motor
- //     launcher.stopPollenLaunch();
+        // Turn off nectar launch motor
+        launcher.stopPollenLaunch();
 
 
- // }
+    }
 
     /*
      * Code to run REPEATEDLY after the driver hits INIT, but before they hit START
