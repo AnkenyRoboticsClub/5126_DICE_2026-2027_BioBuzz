@@ -11,6 +11,7 @@ import org.firstinspires.ftc.teamcode.subsystem.Flower;
 import org.firstinspires.ftc.teamcode.subsystem.Gate;
 import org.firstinspires.ftc.teamcode.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.subsystem.Launcher;
+import org.firstinspires.ftc.teamcode.subsystem.LimeLight;
 
 @TeleOp(name = "BioBuzz v2", group = "BioBuzz")
 public class BioBuzzTeleOp extends OpMode {
@@ -27,6 +28,8 @@ public class BioBuzzTeleOp extends OpMode {
     private static final String MOTOR_NAME_FRONT_RIGHT = "frontRight";
     private static final String MOTOR_NAME_BACK_LEFT = "backLeft";
     private static final String MOTOR_NAME_BACK_RIGHT = "backRight";
+    private static final String THELIME = "limeLight";
+    private static final String IMU = "imu";
     private static final String flowerIntake = "flower";
 
     private ElapsedTime runtime = new ElapsedTime();
@@ -36,6 +39,10 @@ public class BioBuzzTeleOp extends OpMode {
     private Gate gate;
     private Intake intake;
     private Launcher launcher;
+    private LimeLight lime;
+
+
+
     private Flower flower;
 
     /**
@@ -49,6 +56,7 @@ public class BioBuzzTeleOp extends OpMode {
         gate = new Gate(hardwareMap, GATE_NAME_NECTAR, GATE_NAME_POLLEN);
         intake = new Intake(hardwareMap, MOTOR_NAME_INTAKE);
         launcher = new Launcher(hardwareMap, MOTOR_NAME_NECTAR_LAUNCH, MOTOR_NAME_POLLEN_LAUNCH);
+        lime = new LimeLight(hardwareMap, THELIME, IMU);
         flower = new Flower(hardwareMap, flowerIntake);
     }
 
@@ -122,20 +130,21 @@ public class BioBuzzTeleOp extends OpMode {
     @Override
     public void start() {
         runtime.reset();
+        lime.camBoot();
     }
 
     private void launchControl()
     {
         // Nectar Gate
         if (gamepad2.right_bumper)
-            gate.closeNectGate();
-        else
             gate.openNectGate();
+        else
+            gate.closeNectGate();
 
         if (gamepad2.left_bumper)
-            gate.closePolyGate();
-        else
             gate.openPolyGate();
+        else
+            gate.closePolyGate();
 
         // You have to hold the trigger to launch nectar
         if (gamepad2.right_trigger > 0.5)
@@ -196,6 +205,23 @@ public class BioBuzzTeleOp extends OpMode {
 
     }
 
+    private void LimeCM () {
+
+         if (gamepad2.dpad_up) {
+
+             lime.autoAim(drive);
+
+
+         } else {
+
+
+
+         }
+
+
+
+    }
+
     /*
      * Code to run REPEATEDLY after the driver hits START but before they hit STOP
      */
@@ -204,6 +230,12 @@ public class BioBuzzTeleOp extends OpMode {
 
         launchControl();
         intakeControl();
+
+        if (gamepad2.dpad_up) {
+            lime.autoAim(drive);
+        } else {
+            drive.drive(gamepad1);
+        }
         drive.drive(gamepad1);
         // flower.ToggleFlower {
 
@@ -219,8 +251,12 @@ public class BioBuzzTeleOp extends OpMode {
         telemetry.addData("Is Pollen Gate Open", gate.isPollenGateOpen());
         telemetry.addData("Pollen Gate Position", gate.getPollenGatePosition());
 
+        lime.updateTelemetry(telemetry);
+
         telemetry.update();
+
     }
+
 
     /*
      * Code to run ONCE after the driver hits STOP

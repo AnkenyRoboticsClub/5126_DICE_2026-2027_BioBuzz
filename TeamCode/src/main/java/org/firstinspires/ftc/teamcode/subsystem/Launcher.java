@@ -37,7 +37,7 @@ public class Launcher {
         motorPollenLauncher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
         motorNectarLauncher.setVelocityPIDFCoefficients(1.17, 0.117, 0.0, 17);
-        motorPollenLauncher.setVelocityPIDFCoefficients(1.17, 0.117, 0.0, 17);
+        motorPollenLauncher.setVelocityPIDFCoefficients(1.724, 0.172, 0.0, 17.245);
 
         nextNectarUpdate = System.currentTimeMillis();
         nextPollenUpdate = System.currentTimeMillis();
