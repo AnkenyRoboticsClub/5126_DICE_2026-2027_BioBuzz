@@ -194,6 +194,9 @@ public class BioBuzzTeleOp extends OpMode {
         else
             intake.stopIntake();
 
+    }
+
+    private void flowerControl() {
 
         if (gamepad1.right_trigger > 0.5)
 
@@ -201,24 +204,6 @@ public class BioBuzzTeleOp extends OpMode {
 
         else
             flower.openFlowerGate();
-
-
-    }
-
-    private void LimeCM () {
-
-         if (gamepad2.dpad_up) {
-
-             lime.autoAim(drive);
-
-
-         } else {
-
-
-
-         }
-
-
 
     }
 
@@ -230,6 +215,7 @@ public class BioBuzzTeleOp extends OpMode {
 
         launchControl();
         intakeControl();
+        flowerControl();
 
         if (gamepad2.dpad_up) {
             lime.autoAim(drive);
