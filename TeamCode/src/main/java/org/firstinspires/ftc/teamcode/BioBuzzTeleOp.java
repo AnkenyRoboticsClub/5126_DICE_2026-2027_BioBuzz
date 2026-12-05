@@ -207,6 +207,16 @@ public class BioBuzzTeleOp extends OpMode {
 
     }
 
+    public void limeControl() {
+
+        if (gamepad2.dpad_up) {
+            lime.autoAim(drive);
+        } else {
+            drive.drive(gamepad1);
+        }
+
+    }
+
     /*
      * Code to run REPEATEDLY after the driver hits START but before they hit STOP
      */
@@ -216,18 +226,7 @@ public class BioBuzzTeleOp extends OpMode {
         launchControl();
         intakeControl();
         flowerControl();
-
-        if (gamepad2.dpad_up) {
-            lime.autoAim(drive);
-        } else {
-            drive.drive(gamepad1);
-        }
-        drive.drive(gamepad1);
-        // flower.ToggleFlower {
-
-
-
-
+        limeControl();
 
 
 
