@@ -71,56 +71,6 @@ public class BioBuzzAuto extends OpMode {
         }
     }
 
-    private void delay(long millisecondsToDelay)
-    {
-        delay(millisecondsToDelay, "Default Delay");
-    }
-
-    private void autoLaunchNectar()
-    {
-
-        // Turn on nectar launch motor
-        launcher.nectarLaunch();
-
-        // Wait 1 second (for launch motor to get to full power)
-        delay(1000);
-
-        // Open nectar gate
-        gate.openNectGate();
-
-        // Wait 4 seconds (for all nectar to finish launching)
-        delay(4000);
-
-        // Close gate
-        gate.closeNectGate();
-
-        // Turn off nectar launch motor
-        launcher.stopNectarLaunch();
-    }
-
-    private void autoLaunchPollen( )
-    {
-        // Turn on nectar launch motor
-        launcher.nectarLaunch();
-
-        // Wait 1 second (for launch motor to get to full power)
-        delay(1000);
-
-        // Open nectar gate
-        gate.openPolyGate();
-
-        // Wait 4 seconds (for all nectar to finish launching)
-        delay(4000);
-
-        // Close gate
-        gate.closePolyGate();
-
-        // Turn off nectar launch motor
-        launcher.stopPollenLaunch();
-
-
-    }
-
     /*
      * Code to run REPEATEDLY after the driver hits INIT, but before they hit START
      */
@@ -134,63 +84,6 @@ public class BioBuzzAuto extends OpMode {
     @Override
     public void start() {
         runtime.reset();
-    }
-
-    private void launchControl()
-    {
-        // Nectar Gate
-        if (gamepad2.right_bumper)
-            gate.toggleNectarGate();
-
-        if (gamepad2.left_bumper)
-            gate.togglePollenGate();
-
-        // You have to hold the trigger to launch nectar
-        if (gamepad2.right_trigger > 0.5)
-            launcher.nectarLaunch();
-        else
-            launcher.stopNectarLaunch();
-
-        // You have to hold the trigger to launch pollen
-        if (gamepad2.left_trigger > 0.5)
-            launcher.pollenLaunch();
-        else
-            launcher.stopPollenLaunch();
-
-        if (gamepad2.y)
-            launcher.increaseNectarLaunchPower();
-        if (gamepad2.b)
-            launcher.decreaseNectarLaunchPower();
-
-        if (gamepad2.x)
-            launcher.increasePollenLaunchPower();
-        if (gamepad2.a)
-            launcher.decreasePollenLaunchPower();
-
-        double nectarLaunchPower = launcher.getTargetRpmNectar();
-        double pollenLaunchPower = launcher.getTargetRpmPollen();
-        double NectarlaunchRpm = launcher.getActualNectarRpm();
-        double PollenLaunchRpm = launcher.getActualPollenRpm();
-
-
-        telemetry.addData("Nectar Target RPM", nectarLaunchPower);
-        telemetry.addData("Pollen Target RPM", pollenLaunchPower);
-        telemetry.addData("Actual Nectar Rpm", NectarlaunchRpm);
-        telemetry.addData("Actual Pollen Rpm", PollenLaunchRpm);
-
-
-        telemetry.addData("Nectar Launch Power", nectarLaunchPower);
-        telemetry.addData("Pollen Launch Power", pollenLaunchPower);
-
-
-    }
-
-    private void intakeControl()
-    {
-        if (gamepad1.a)
-            intake.startIntake();
-        else
-            intake.stopIntake();
     }
 
     /*
