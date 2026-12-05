@@ -73,50 +73,6 @@ public class BioBuzzTeleOp extends OpMode {
 
     }
 
-    private void autoLaunchNectar()
-    {
-        // Turn on nectar launch motor
-        launcher.nectarLaunch();
-
-        // Wait 1 second (for launch motor to get to full power)
-        delay(1000);
-
-        // Open nectar gate
-        gate.openNectGate();
-
-        // Wait 4 seconds (for all nectar to finish launching)
-        delay(4000);
-
-        // Close gate
-        gate.closeNectGate();
-
-        // Turn off nectar launch motor
-        launcher.stopNectarLaunch();
-    }
-
-    private void autoLaunchPollen( )
-    {
-        // Turn on nectar launch motor
-        launcher.nectarLaunch();
-
-        // Wait 1 second (for launch motor to get to full power)
-        delay(1000);
-
-        // Open nectar gate
-        gate.openPolyGate();
-
-        // Wait 4 seconds (for all nectar to finish launching)
-        delay(4000);
-
-        // Close gate
-        gate.closePolyGate();
-
-        // Turn off nectar launch motor
-        launcher.stopPollenLaunch();
-
-
-    }
-
     /*
      * Code to run REPEATEDLY after the driver hits INIT, but before they hit START
      */
@@ -178,7 +134,10 @@ public class BioBuzzTeleOp extends OpMode {
         telemetry.addData("Actual Nectar Rpm", NectarlaunchRpm);
         telemetry.addData("Actual Pollen Rpm", PollenLaunchRpm);
 
-
+        telemetry.addData("Is Nectar Gate Open", gate.isNectarGateOpen());
+        telemetry.addData("Nectar Gate Position", gate.getNectarGatePosition());
+        telemetry.addData("Is Pollen Gate Open", gate.isPollenGateOpen());
+        telemetry.addData("Pollen Gate Position", gate.getPollenGatePosition());
 
     }
 
@@ -215,6 +174,8 @@ public class BioBuzzTeleOp extends OpMode {
             drive.drive(gamepad1);
         }
 
+        lime.updateTelemetry(telemetry);
+
     }
 
     /*
@@ -227,16 +188,6 @@ public class BioBuzzTeleOp extends OpMode {
         intakeControl();
         flowerControl();
         limeControl();
-
-
-
-
-        telemetry.addData("Is Nectar Gate Open", gate.isNectarGateOpen());
-        telemetry.addData("Nectar Gate Position", gate.getNectarGatePosition());
-        telemetry.addData("Is Pollen Gate Open", gate.isPollenGateOpen());
-        telemetry.addData("Pollen Gate Position", gate.getPollenGatePosition());
-
-        lime.updateTelemetry(telemetry);
 
         telemetry.update();
 
