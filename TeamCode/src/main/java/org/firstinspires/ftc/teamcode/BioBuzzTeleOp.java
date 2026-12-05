@@ -4,10 +4,10 @@ import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.util.ElapsedTime;
 
-import org.firstinspires.ftc.teamcode.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.subsystem.Gate;
 import org.firstinspires.ftc.teamcode.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.subsystem.Launcher;
+import org.firstinspires.ftc.teamcode.subsystem.PathfinderDrive;
 
 @TeleOp(name = "BioBuzz Before Third Meet", group = "BioBuzz")
 public class BioBuzzTeleOp extends OpMode {
@@ -20,15 +20,11 @@ public class BioBuzzTeleOp extends OpMode {
     private static final String GATE_NAME_NECTAR = "nectarGate";
     private static final String GATE_NAME_POLLEN = "pollenGate";
 
-    private static final String MOTOR_NAME_FRONT_LEFT = "frontLeft";
-    private static final String MOTOR_NAME_FRONT_RIGHT = "frontRight";
-    private static final String MOTOR_NAME_BACK_LEFT = "backLeft";
-    private static final String MOTOR_NAME_BACK_RIGHT = "backRight";
+    private PathfinderDrive pathfinderDrive;
 
     private ElapsedTime runtime = new ElapsedTime();
 
     // Declare the robot's subsystems
-    private Drive drive;
     private Gate gate;
     private Intake intake;
     private Launcher launcher;
@@ -40,7 +36,8 @@ public class BioBuzzTeleOp extends OpMode {
      */
     @Override
     public void init() {
-        drive = new Drive(hardwareMap, MOTOR_NAME_FRONT_RIGHT, MOTOR_NAME_FRONT_LEFT, MOTOR_NAME_BACK_RIGHT, MOTOR_NAME_BACK_LEFT);
+
+        pathfinderDrive = new PathfinderDrive(hardwareMap);
         gate = new Gate(hardwareMap, GATE_NAME_NECTAR, GATE_NAME_POLLEN);
         intake = new Intake(hardwareMap, MOTOR_NAME_INTAKE);
         launcher = new Launcher(hardwareMap, MOTOR_NAME_NECTAR_LAUNCH, MOTOR_NAME_POLLEN_LAUNCH);
@@ -189,8 +186,9 @@ public class BioBuzzTeleOp extends OpMode {
 
         launchControl();
         intakeControl();
-        drive.drive(gamepad1);
 
+        pathfinderDrive.drive(gamepad1);
+        // if (gamepad1.) pathfinderDrive.resetHeading(); TODO: ADD A  BUTTON TO RESET HEADING!
         telemetry.addData("Is Nectar Gate Open", gate.isNectarGateOpen());
         telemetry.addData("Nectar Gate Position", gate.getNectarGatePosition());
         telemetry.addData("Is Pollen Gate Open", gate.isPollenGateOpen());
