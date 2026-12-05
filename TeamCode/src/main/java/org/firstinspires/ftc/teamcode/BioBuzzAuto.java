@@ -167,8 +167,17 @@ public class BioBuzzAuto extends OpMode {
         if (gamepad2.a)
             launcher.decreasePollenLaunchPower();
 
-        double nectarLaunchPower = launcher.getLaunchPowerNectar();
-        double pollenLaunchPower = launcher.getLaunchPowerPollen();
+        double nectarLaunchPower = launcher.getTargetRpmNectar();
+        double pollenLaunchPower = launcher.getTargetRpmPollen();
+        double NectarlaunchRpm = launcher.getActualNectarRpm();
+        double PollenLaunchRpm = launcher.getActualPollenRpm();
+
+
+        telemetry.addData("Nectar Target RPM", nectarLaunchPower);
+        telemetry.addData("Pollen Target RPM", pollenLaunchPower);
+        telemetry.addData("Actual Nectar Rpm", NectarlaunchRpm);
+        telemetry.addData("Actual Pollen Rpm", PollenLaunchRpm);
+
 
         telemetry.addData("Nectar Launch Power", nectarLaunchPower);
         telemetry.addData("Pollen Launch Power", pollenLaunchPower);
