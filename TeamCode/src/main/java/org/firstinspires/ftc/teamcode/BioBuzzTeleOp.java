@@ -5,25 +5,21 @@ import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.util.ElapsedTime;
 import com.qualcomm.robotcore.util.Range;
-
-import org.firstinspires.ftc.teamcode.subsystem.Drive;
+ import org.firstinspires.ftc.teamcode.subsystem.Drive;
 import org.firstinspires.ftc.teamcode.subsystem.Flower;
 import org.firstinspires.ftc.teamcode.subsystem.Gate;
 import org.firstinspires.ftc.teamcode.subsystem.Intake;
 import org.firstinspires.ftc.teamcode.subsystem.Launcher;
 import org.firstinspires.ftc.teamcode.subsystem.LimeLight;
 
-@TeleOp(name = "BioBuzz v2", group = "BioBuzz")
+@TeleOp(name = "BioBuzz v4", group = "BioBuzz")
 public class BioBuzzTeleOp extends OpMode {
     // Robot Constants
     private static final String MOTOR_NAME_NECTAR_LAUNCH = "nectarLaunch";
     private static final String MOTOR_NAME_POLLEN_LAUNCH = "pollenLaunch";
-
     private static final String MOTOR_NAME_INTAKE = "motorIntake";
-
     private static final String GATE_NAME_NECTAR = "nectarGate";
     private static final String GATE_NAME_POLLEN = "pollenGate";
-
     private static final String MOTOR_NAME_FRONT_LEFT = "frontLeft";
     private static final String MOTOR_NAME_FRONT_RIGHT = "frontRight";
     private static final String MOTOR_NAME_BACK_LEFT = "backLeft";
@@ -31,7 +27,6 @@ public class BioBuzzTeleOp extends OpMode {
     private static final String THELIME = "limeLight";
     private static final String IMU = "imu";
     private static final String flowerIntake = "flower";
-
     private ElapsedTime runtime = new ElapsedTime();
 
     // Declare the robot's subsystems
@@ -40,9 +35,6 @@ public class BioBuzzTeleOp extends OpMode {
     private Intake intake;
     private Launcher launcher;
     private LimeLight lime;
-
-
-
     private Flower flower;
 
     /**
