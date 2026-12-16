@@ -17,7 +17,7 @@ public class Launcher {
 
     // Default to launch at 2400 rpm
     private double targetRpmNectar = 2100;
-    private double targetRpmPollen = 2100;
+    private double targetRpmPollen = 2400;
 
     private long nextNectarUpdate;
     private long nextPollenUpdate;
@@ -36,14 +36,14 @@ public class Launcher {
         motorNectarLauncher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
         motorPollenLauncher.setMode(DcMotor.RunMode.RUN_USING_ENCODER);
 
-        motorNectarLauncher.setVelocityPIDFCoefficients(1.724, 0.15, 0.005, 17);
-        motorPollenLauncher.setVelocityPIDFCoefficients(1.724, .15, 0.005, 17.245);
+        motorNectarLauncher.setVelocityPIDFCoefficients(1.724, 0.15, 0, 17);
+        motorPollenLauncher.setVelocityPIDFCoefficients(1.8, 0, 0, 14.5);
 
         nextNectarUpdate = System.currentTimeMillis();
         nextPollenUpdate = System.currentTimeMillis();
 
-        motorNectarLauncher.setPower(0);
-        motorPollenLauncher.setPower(0);
+        motorNectarLauncher.setVelocity(0);
+        motorPollenLauncher.setVelocity(0);
     }
 
 //returns the ticks per sec

@@ -51,7 +51,7 @@ public class SIMPLEAUTO extends OpMode {
     @Override
     public void start() {
 
-        drive.drive(0.3, 0, 0);
+        drive.drive(-0.3, 0, 0);
 
         delay(3000);
 

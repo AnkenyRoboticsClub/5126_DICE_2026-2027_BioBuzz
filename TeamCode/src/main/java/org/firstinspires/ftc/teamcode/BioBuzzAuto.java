@@ -210,9 +210,9 @@ public class BioBuzzAuto extends OpMode {
         //open gate
         //leave it open until whole program is stopped
 
-        launcher.pollenLaunch(0.65);
+        launcher.pollenLaunch(2600);
 
-        delay(1500, "Waiting to open gate");
+        delay(2000, "Waiting to open gate");
         gate.openPolyGate();
         delay(5000, "Waiting to stop launch");
         launcher.stopPollenLaunch();

@@ -56,8 +56,8 @@ public class BioBuzzTeleOp extends OpMode {
         gate = new Gate(hardwareMap, GATE_NAME_NECTAR, GATE_NAME_POLLEN);
         intake = new Intake(hardwareMap, MOTOR_NAME_INTAKE);
         launcher = new Launcher(hardwareMap, MOTOR_NAME_NECTAR_LAUNCH, MOTOR_NAME_POLLEN_LAUNCH);
-        lime = new LimeLight(hardwareMap, THELIME, IMU);
-        flower = new Flower(hardwareMap, flowerIntake);
+//        lime = new LimeLight(hardwareMap, THELIME, IMU);
+//        flower = new Flower(hardwareMap, flowerIntake);
     }
 
     private void delay(long millisecondsToDelay)
@@ -130,7 +130,7 @@ public class BioBuzzTeleOp extends OpMode {
     @Override
     public void start() {
         runtime.reset();
-        lime.camBoot();
+//        lime.camBoot();
     }
 
     private void launchControl()
@@ -196,16 +196,16 @@ public class BioBuzzTeleOp extends OpMode {
 
     }
 
-    private void flowerControl() {
+  // private void flowerControl() {
 
-        if (gamepad1.right_trigger > 0.5)
+  //     if (gamepad1.right_trigger > 0.5)
 
-            flower.closeFlowerGate();
+  //         flower.closeFlowerGate();
 
-        else
-            flower.openFlowerGate();
+  //     else
+  //         flower.openFlowerGate();
 
-    }
+  //  }
 
     /*
      * Code to run REPEATEDLY after the driver hits START but before they hit STOP
@@ -215,14 +215,15 @@ public class BioBuzzTeleOp extends OpMode {
 
         launchControl();
         intakeControl();
-        flowerControl();
-
-        if (gamepad2.dpad_up) {
-            lime.autoAim(drive);
-        } else {
-            drive.drive(gamepad1);
-        }
+        //flowerControl();
         drive.drive(gamepad1);
+
+      // if (gamepad2.dpad_up) {
+      //     lime.autoAim(drive);
+      // } else {
+      //     drive.drive(gamepad1);
+      // }
+
         // flower.ToggleFlower {
 
 
@@ -237,7 +238,7 @@ public class BioBuzzTeleOp extends OpMode {
         telemetry.addData("Is Pollen Gate Open", gate.isPollenGateOpen());
         telemetry.addData("Pollen Gate Position", gate.getPollenGatePosition());
 
-        lime.updateTelemetry(telemetry);
+        //lime.updateTelemetry(telemetry);
 
         telemetry.update();
 

@@ -155,12 +155,6 @@ public class TestLaunch extends OpMode {
         if (gamepad2.a)
             launcher.decreasePollenLaunchPower();
 
-        double nectarLaunchPower = launcher.getLaunchPowerNectar();
-        double pollenLaunchPower = launcher.getLaunchPowerPollen();
-
-        telemetry.addData("Nectar Launch Power", nectarLaunchPower);
-        telemetry.addData("Pollen Launch Power", pollenLaunchPower);
-
 
     }
 
