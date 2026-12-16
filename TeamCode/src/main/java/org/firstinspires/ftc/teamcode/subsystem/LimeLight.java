@@ -21,19 +21,18 @@ public class LimeLight {
     public LimeLight(HardwareMap hardwareMap, String THELIME, String IMU) {
 
         limeCam = hardwareMap.get(Limelight3A.class, THELIME);
-        limeCam.pipelineSwitch(8);
         imu = hardwareMap.get(IMU.class, IMU);
         RevHubOrientationOnRobot revHubOrientationOnRobot = new RevHubOrientationOnRobot(RevHubOrientationOnRobot.LogoFacingDirection.UP,
                 RevHubOrientationOnRobot.UsbFacingDirection.FORWARD);
         imu.initialize(new IMU.Parameters(revHubOrientationOnRobot));
-
-
 
     }
 
     public void camBoot() {
 
         limeCam.start();
+        limeCam.pipelineSwitch(8);
+        limeCam.setPollRateHz(100);
 
     }
 
