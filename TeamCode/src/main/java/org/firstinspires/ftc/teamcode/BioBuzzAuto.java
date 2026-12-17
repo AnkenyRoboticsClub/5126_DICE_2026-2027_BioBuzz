@@ -68,6 +68,7 @@ public class BioBuzzAuto extends OpMode {
 
             if (waitTime <= 0)
                 waiting = false;
+
         }
     }
 
@@ -83,7 +84,9 @@ public class BioBuzzAuto extends OpMode {
      */
     @Override
     public void start() {
+
         runtime.reset();
+
     }
 
     /*
@@ -96,6 +99,7 @@ public class BioBuzzAuto extends OpMode {
             drive.drive(0, 0.5, 0);
 
             return;
+
         }
 
 
@@ -131,11 +135,13 @@ public class BioBuzzAuto extends OpMode {
 
             if (waitTime <= 0)
                 waiting = false;
+
         }
 
         drive.drive(0, 0, 0);
 
         firstRun = false;
+
     }
 
     /*
@@ -143,7 +149,9 @@ public class BioBuzzAuto extends OpMode {
      */
     @Override
     public void stop() {
+
         gate.closePolyGate();
+
     }
 }
 
