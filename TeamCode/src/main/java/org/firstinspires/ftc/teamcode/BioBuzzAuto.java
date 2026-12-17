@@ -26,6 +26,7 @@ public class BioBuzzAuto extends OpMode {
     private static final String MOTOR_NAME_FRONT_RIGHT = "frontRight";
     private static final String MOTOR_NAME_BACK_LEFT = "backLeft";
     private static final String MOTOR_NAME_BACK_RIGHT = "backRight";
+
     private ElapsedTime runtime = new ElapsedTime();
 
     // Declare the robot's subsystems
@@ -33,6 +34,7 @@ public class BioBuzzAuto extends OpMode {
     private Gate gate;
     private Intake intake;
     private Launcher launcher;
+
     private boolean firstRun = true;
 
     /**
@@ -101,9 +103,9 @@ public class BioBuzzAuto extends OpMode {
         //open gate
         //leave it open until whole program is stopped
 
-        launcher.pollenLaunch(0.65);
+        launcher.pollenLaunch(2600);
 
-        delay(1500, "Waiting to open gate");
+        delay(2000, "Waiting to open gate");
         gate.openPolyGate();
         delay(5000, "Waiting to stop launch");
         launcher.stopPollenLaunch();
