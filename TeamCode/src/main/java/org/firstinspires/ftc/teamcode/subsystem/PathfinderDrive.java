@@ -10,7 +10,7 @@ import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
 
 public class PathfinderDrive {
-    private final Follower follower;
+    public static Follower follower;
 
     public PathfinderDrive(HardwareMap hardwareMap) {
         follower = Constants.create(hardwareMap);
